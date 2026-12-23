@@ -1,0 +1,13 @@
+.DS_Store
+*.swp
+audits/local/
+
+# Defensive: never track secrets or local runtime state
+auth.json
+config.json
+telemetry-install-id
+trusted-projects.json
+notify.json
+*.jsonl
+*.bak*
+.commandcode/
