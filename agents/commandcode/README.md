@@ -27,7 +27,7 @@ Tracks the Command Code harness configuration that belongs in version control:
 
 Some settings live outside `settings.json` and must be restored from the TUI after a fresh machine or reset:
 
-- Run `/effort medium`.
+- `/effort <level>` *(optional, per model)* — only set for models that support it; Command Code stores this per model ID under `reasoningEffort` in `config.json` and falls back to the provider default when unset. Do not set a global `effort` string in `settings.json`, since it applies to every model.
 - `/config` → Feature models → Sub-agent model: `meta/muse-ember-1.1`.
 - `/statusline` → enable `Context used` and `Auto-compact point`.
 - Keep project-specific MCP servers scoped to the repo's `.mcp.json` — never install them globally.
