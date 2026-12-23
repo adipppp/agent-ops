@@ -5,7 +5,8 @@ Standalone, harness-agnostic Git repository for AI coding-agent operations: toke
 ## Adopter Quickstart
 
 ```sh
-git clone <repo-url>
+git clone <repo-url> agent-ops
+cd agent-ops
 ```
 
 No remote URL is baked into this guide — substitute the URL of your clone or fork for `<repo-url>`. Then paste the prompt block below into your coding agent pointed at the local clone. It handles inspection, a selective merge, and verification in one approval step, and can be re-run after `git pull`. (The same prompt is available standalone in [`SETUP_PROMPT.md`](./SETUP_PROMPT.md).)
