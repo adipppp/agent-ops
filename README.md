@@ -2,12 +2,23 @@
 
 Standalone, harness-agnostic Git repository for AI coding-agent operations: token-optimization playbooks, audits, hygiene tooling, and thin per-agent configuration adapters.
 
+## Adopter Quickstart
+
+```sh
+git clone <repo-url>
+```
+
+No remote URL is baked into this guide — substitute the URL of your clone or fork for `<repo-url>`. Then open [`SETUP_PROMPT.md`](./SETUP_PROMPT.md) and paste its prompt block into your coding agent pointed at the local clone. It handles inspection, a selective merge, and verification in one approval step, and can be re-run after `git pull`.
+
+Prefer manual setup? See [`agents/commandcode/README.md`](./agents/commandcode/README.md) for Command Code keys and sync commands, and [`playbooks/token-optimization.md`](./playbooks/token-optimization.md) for harness-agnostic levers.
+
 ## Layout
 
 ```text
 .
 ├── .gitignore
 ├── README.md
+├── SETUP_PROMPT.md
 ├── audits/
 │   └── 2026-12-23-phase-1.md
 ├── playbooks/
