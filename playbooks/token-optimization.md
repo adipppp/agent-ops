@@ -38,3 +38,14 @@ Trigger only if real sessions still show heavy mid-session context burn after Ph
 - Deduplicate overlapping global vs. project skills.
 - Local AST / code-graph MCP server for structural queries instead of broad file reads.
 - On-demand terse output mode.
+
+## Model-Specific Notes
+
+### DeepSeek V4.1 Flash: Reasoning-Token Overhead
+
+- **Default behavior:** Thinking mode is enabled by default (`reasoning_effort: high` on DeepSeek's API, including `V4.1-Flash-1214`). Reasoning traces bill at the output-token rate and share the same `max_tokens` budget as the visible reply.
+- **Failure mode:** Long reasoning chains can exhaust `max_tokens` (e.g., 16K–64K) before emitting visible output, returning empty `content` with `finish_reason: "length"`.
+- **Mitigation:**
+  - Set `reasoning_effort` explicitly per model rather than relying on provider defaults, which have shifted across checkpoints (`V4.1-Flash` / `1017` / `1214`).
+  - Default to `low` for routine coding and edits; escalate to `high` or `max` only on hard debugging or architecture tasks.
+  - When using `high`/`max`, ensure `max_tokens` is high enough (64K+, or 256K where supported) so reasoning does not starve the final answer.
